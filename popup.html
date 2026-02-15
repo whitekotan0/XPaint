@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 320px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #15202b;
+      color: #fff;
+      margin: 0;
+    }
+    h2 {
+      margin: 0 0 12px 0;
+      font-size: 18px;
+    }
+    .mode-switcher {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: #1e2732;
+      border-radius: 20px;
+      padding: 4px;
+    }
+    .mode-btn {
+      flex: 1;
+      padding: 8px;
+      background: transparent;
+      color: #8b98a5;
+      border: none;
+      border-radius: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+    .mode-btn.active {
+      background: #1d9bf0;
+      color: white;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .color-group {
+      margin-bottom: 16px;
+      padding: 12px;
+      background: #1e2732;
+      border-radius: 8px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .hint {
+      font-size: 11px;
+      color: #8b98a5;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    .color-input-wrapper {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    input[type="color"] {
+      width: 50px;
+      height: 35px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 8px;
+      background: #253341;
+      border: 1px solid #38444d;
+      border-radius: 4px;
+      color: #fff;
+      font-size: 13px;
+      font-family: monospace;
+    }
+    .btn-group {
+      margin-top: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 8px;
+      background: #1d9bf0;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover {
+      background: #1a8cd8;
+    }
+    .reset-btn {
+      background: #536471;
+    }
+    .reset-btn:hover {
+      background: #6e767d;
+    }
+    .status {
+      text-align: center;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #1d9bf0;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .status.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <h2>XPaint</h2>
+  
+  <div class="mode-switcher">
+    <button class="mode-btn active" id="minimalBtn">Minimal</button>
+    <button class="mode-btn" id="customBtn">Custom</button>
+  </div>
+
+  <!-- MINIMAL MODE -->
+  <div id="minimalMode">
+    <div class="color-group">
+      <label>Primary Color</label>
+      <div class="hint">Page background and dark elements</div>
+      <div class="color-input-wrapper">
+        <input type="color" id="minPrimary" value="#000000">
+        <input type="text" id="minPrimaryText" value="#000000">
+      </div>
+    </div>
+
+    <div class="color-group">
+      <label>Accent Color</label>
+      <div class="hint">Links, buttons, active elements</div>
+      <div class="color-input-wrapper">
+        <input type="color" id="minAccent" value="#1d9bf0">
+        <input type="text" id="minAccentText" value="#1d9bf0">
+      </div>
+    </div>
+
+    <div class="color-group">
+      <label>Text</label>
+      <div class="hint">Main text color</div>
+      <div class="color-input-wrapper">
+        <input type="color" id="minText" value="#e7e9ea">
+        <input type="text" id="minTextText" value="#e7e9ea">
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM MODE -->
+  <div id="customMode" class="hidden">
+    <div class="color-group">
+      <label>Page Background</label>
+      <div class="color-input-wrapper">
+        <input type="color" id="bgColor" value="#000000">
+        <input type="text" id="bgColorText" value="#000000">
+      </div>
+    </div>
+
+    <div class="color-group">
+      <label>Post Background</label>
+      <div class="color-input-wrapper">
+        <input type="color" id="postBg" value="#16181c">
+        <input type="text" id="postBgText" value="#16181c">
+      </div>
+    </div>
+
+    <div class="color-group">
+      <label>Post Text</label>
+      <div class="color-input-wrapper">
+        <input type="color" id="textColor" value="#e7e9ea">
+        <input type="text" id="textColorText" value="#e7e9ea">
+      </div>
+    </div>
+
+    <div class="color-group">
+      <label>Links / Accents</label>
+      <div class="color-input-wrapper">
+        <input type="color" id="linkColor" value="#1d9bf0">
+        <input type="text" id="linkColorText" value="#1d9bf0">
+      </div>
+    </div>
+
+    <div class="color-group">
+      <label>Sidebar</label>
+      <div class="color-input-wrapper">
+        <input type="color" id="sidebarBg" value="#16181c">
+        <input type="text" id="sidebarBgText" value="#16181c">
+      </div>
+    </div>
+
+    <div class="color-group">
+      <label>Buttons (hover)</label>
+      <div class="color-input-wrapper">
+        <input type="color" id="hoverColor" value="#181818">
+        <input type="text" id="hoverColorText" value="#181818">
+      </div>
+    </div>
+
+    <div class="color-group">
+      <label>Borders</label>
+      <div class="color-input-wrapper">
+        <input type="color" id="borderColor" value="#2f3336">
+        <input type="text" id="borderColorText" value="#2f3336">
+      </div>
+    </div>
+
+    <div class="color-group">
+      <label>Secondary Text</label>
+      <div class="color-input-wrapper">
+        <input type="color" id="secondaryText" value="#71767b">
+        <input type="text" id="secondaryTextText" value="#71767b">
+      </div>
+    </div>
+
+    <div class="color-group">
+      <label>Input Fields</label>
+      <div class="color-input-wrapper">
+        <input type="color" id="inputBg" value="#202327">
+        <input type="text" id="inputBgText" value="#202327">
+      </div>
+    </div>
+
+    <div class="color-group">
+      <label>Modals</label>
+      <div class="color-input-wrapper">
+        <input type="color" id="modalBg" value="#16181c">
+        <input type="text" id="modalBgText" value="#16181c">
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-group">
+    <button id="saveBtn">Apply</button>
+    <button class="reset-btn" id="resetBtn">Reset to Default</button>
+  </div>
+  
+  <div class="status" id="status">Saved ✓</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
